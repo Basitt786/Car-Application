@@ -4,10 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const QuizComponent = () => {
   const [showPopup, setShowPopup] = useState(true);
-  const [selectedOption, setSelectedOption] = useState(null);
+  const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [showMore, setShowMore] = useState(false);
 
-  // Saare car options yahan hain
   const allCarOptions = [
     { id: 'audi', name: 'Audi', color: 'from-gray-100 to-gray-200' },
     { id: 'bmw', name: 'BMW', color: 'from-red-50 to-gray-100' },
@@ -15,18 +14,15 @@ const QuizComponent = () => {
     { id: 'lamborghini', name: 'Lamborghini', color: 'from-yellow-50 to-gray-100' },
     { id: 'ferrari', name: 'Ferrari', color: 'from-red-100 to-red-200' },
     { id: 'mclaren', name: 'McLaren', color: 'from-red-100 to-red-200' },
-    // Extra cars jo "Show More" par dikhengi
     { id: 'porsche', name: 'Porsche', color: 'from-zinc-100 to-gray-200' },
     { id: 'astonmartin', name: 'Aston Martin', color: 'from-green-50 to-gray-100' },
   ];
 
-  // Pehle sirf 6 dikhenge, 'Show More' par saare dikhenge
   const displayedOptions = showMore ? allCarOptions : allCarOptions.slice(0, 6);
 
   return (
     <div className="min-h-screen bg-white flex flex-col items-center justify-between p-6 font-sans overflow-hidden relative selection:bg-red-200">
       
-      {/* Top Heading Section */}
       <header className="w-full max-w-md text-center mt-4">
         <span className="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase">
           Personalized
@@ -39,7 +35,6 @@ const QuizComponent = () => {
         </p>
       </header>
 
-      {/* Progress Bar Indicators */}
       <div className="w-full max-w-xs flex justify-between my-6 gap-2">
         {[1, 2, 3, 4, 5].map((step) => (
           <div key={step} className="h-[3px] flex-1 bg-gray-100 rounded-full overflow-hidden">
@@ -48,7 +43,6 @@ const QuizComponent = () => {
         ))}
       </div>
 
-      {/* Main Question Box */}
       <main className="w-full max-w-md flex-1 flex flex-col justify-center items-center my-2">
         <span className="text-xs font-black tracking-widest text-gray-400 uppercase mb-2">
           Question 1 of 5
@@ -58,13 +52,11 @@ const QuizComponent = () => {
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-rose-600">CAR?</span>
         </h2>
 
-        {/* 3D Style Grid Options */}
         <div className="grid grid-cols-2 gap-4 w-full px-2">
           <AnimatePresence>
             {displayedOptions.map((car) => (
               <motion.button
                 key={car.id}
-                layout // Smooth grid adjustment animation
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
@@ -85,14 +77,12 @@ const QuizComponent = () => {
                   perspective: '1000px',
                 }}
               >
-                {/* Inner 3D depth effect */}
                 <span className="block transform translate-z-10">{car.name}</span>
               </motion.button>
             ))}
           </AnimatePresence>
         </div>
 
-        {/* Attractive 3D Show More Button */}
         {allCarOptions.length > 6 && (
           <motion.button
             whileHover={{ scale: 1.05, y: -2 }}
@@ -116,7 +106,6 @@ const QuizComponent = () => {
         )}
       </main>
 
-      {/* Floating Offer Chat Bubble Popup */}
       <AnimatePresence>
         {showPopup && (
           <motion.div
@@ -141,7 +130,6 @@ const QuizComponent = () => {
         )}
       </AnimatePresence>
 
-      {/* Sticky Bottom Floating Action Chat Button */}
       <motion.button
         whileHover={{ scale: 1.1, rotate: 5 }}
         whileTap={{ scale: 0.9 }}
